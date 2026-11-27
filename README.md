@@ -1,124 +1,52 @@
-# What Drives Medical Insurance Charges?
+# Data Science Portfolio - XIE AN (MC652723)
 
-A small, reproducible data-science project that asks which policyholder attributes
-are associated with annual medical insurance charges, and how smoking status changes
-the effect of body mass index (BMI) on cost.
+Three small, reproducible analyses, each with an executed Jupyter notebook, a README, the
+data it uses and the figures it produces. Every number in every README can be regenerated
+by running the notebook next to it.
 
-**Author:** XIE AN (MC652723) · CISC7204 Data Science, University of Macau
-**Portfolio:** https://mc652723.github.io/data-science-portfolio/
+**Portfolio site:** https://mc652723.github.io/data-science-portfolio/
 
----
+## The projects
 
-## Research question
+| # | Project | Research question | Headline finding |
+|---|---|---|---|
+| 1 | [Medical insurance charges](projects/medical-insurance) | Which policyholder attributes are associated with annual charges, and how does smoking change the effect of BMI? | Smoking is the dominant factor: a 4.7x gap in median charges, and BMI only raises cost for smokers |
+| 2 | [US domestic flight delays](projects/flight-delays) | When do departure delays concentrate during the day, and how much do they vary by carrier and airport? | Delay builds from 5.3% at 06:00 to 26.3% at 20:00, and the gradient repeats in every month |
+| 3 | [US car sales and recessions](projects/auto-sales) | How do car sales behave in recessions, and do the usual macro indicators track them? | Recessions cut average monthly sales by two-thirds, and discretionary models fall furthest |
 
-> Which customer attributes are associated with annual medical insurance charges,
-> and how does smoking status change the relationship between BMI and cost?
-
-## Key findings
-
-| Finding | Evidence |
-|---|---|
-| Smoking is the dominant factor | Median charges are **$34,780** for smokers vs **$7,345** for non-smokers — a **4.7×** gap that holds in every age band |
-| BMI only raises cost for smokers | Each BMI point adds **$1,471** for smokers but **$76** for non-smokers; correlation with BMI is **0.81** vs **0.08** |
-| Age raises cost for both groups | About **+3.5%** per year of age; it never closes the smoking gap |
-| Region and children are weak | Region medians span only ~$1,300 and children show no monotone pattern |
-| A compact model generalises | Age, BMI, smoker, BMI × smoker, children, gender and region reach **mean R² = 0.78 (SD 0.04)** across 10-fold cross-validation |
-
-## Visualizations
-
-**Charges vs BMI, split by smoking status.** The fitted slopes (+$76 vs +$1,471 per
-BMI point) make the interaction visible: the same weight gain is almost free for a
-non-smoker and very expensive for a smoker.
-
-![Charges versus BMI by smoking status](figures/charges_vs_bmi_by_smoker.png)
-
-**Median charges by age band and smoking status.** Smokers pay several times more at
-every age, and the relative penalty shrinks with age as non-smokers' costs climb faster.
-
-![Median charges by age band and smoking status](figures/median_charges_by_age_and_smoker.png)
-
-**Held-out predictions.** The log-linear model tracks the held-out fifth of the data
-(R² = 0.76), with wider error for the most expensive policies.
-
-![Predicted versus actual charges](figures/predicted_vs_actual.png)
-
-## Dataset and usage permissions
-
-`data/medical_insurance_raw.csv` is the teaching dataset distributed by **IBM Skills
-Network** for the *Data Analysis with Python* (DA0101EN) course
-(`https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-DA0101EN-Coursera/medical_insurance_dataset.csv`).
-
-- **Contents:** 2,772 anonymised policyholder records with seven fields — age, gender,
-  BMI, number of children, smoker status, US region and annual charges (USD).
-- **Personal data:** none. The file carries no names, identifiers, dates of birth or
-  addresses.
-- **Permissions:** the file is a course teaching resource, reproduced here unchanged
-  for educational, non-commercial use. The analysis code in this repository is
-  released under the MIT licence; the data remain subject to their source's terms.
-- **No secrets:** the repository contains no passwords, API keys or restricted datasets.
-
-The raw file has no header row and uses `?` for missing values. Cleaning is performed
-inside the notebook: `?` becomes `NA`, columns are coerced to numeric, and the eleven
-records (0.4%) with a missing age or smoking flag are dropped. 2,761 records remain.
-The cleaned file is written to `data/medical_insurance_clean.csv` on every run.
-
-## Methods and tools
-
-- **Python 3.11**, pandas, NumPy, Matplotlib.
-- Exploratory analysis with group medians and fitted slopes (NumPy `polyfit`).
-- A log-linear ordinary least-squares model, because charges are right-skewed and
-  risk factors act multiplicatively. The design matrix includes an explicit
-  **smoking × BMI interaction**.
-- An 80/20 hold-out split (seed 42) reports out-of-sample R², and a **10-fold
-  cross-validation** (every fold re-estimated from scratch) confirms the result is
-  stable rather than an artefact of one split. Both are fitted with NumPy `lstsq`,
-  so no modelling library beyond NumPy is required.
-
-## Project structure
+Each project folder has the same shape:
 
 ```
-data-science-project/
-├── data/
-│   ├── medical_insurance_raw.csv     # original file, unchanged
-│   └── medical_insurance_clean.csv   # generated by the notebook
-├── notebooks/
-│   └── insurance_cost_analysis.ipynb # full analysis, executed
-├── figures/
-│   ├── charges_vs_bmi_by_smoker.png
-│   ├── median_charges_by_age_and_smoker.png
-│   └── predicted_vs_actual.png
-├── requirements.txt
-└── README.md
+projects/<name>/
+├── notebooks/<name>_analysis.ipynb   # executed; produces every figure
+├── data/<source>.csv
+├── figures/*.png
+└── README.md                         # question, data, methods, findings, limitation, how to run
 ```
 
 ## How to run
 
 ```bash
-git clone https://github.com/mc652723/data-science-project.git
-cd data-science-project
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-jupyter lab notebooks/insurance_cost_analysis.ipynb
+jupyter lab projects/flight-delays/notebooks/flight_delay_analysis.ipynb
 ```
 
-Run all cells. The notebook regenerates `data/medical_insurance_clean.csv` and all
-three figures. Every number quoted above is printed by the notebook.
+Run All in any notebook; it writes its figures into that project's `figures/` folder. No
+notebook needs a network connection, because the data sits beside it.
 
-## Limitations
+## Data and permissions
 
-- The data are **observational and cross-sectional**, so the associations are not
-  causal. Smokers may differ from non-smokers in unmeasured ways (health status,
-  occupation, income).
-- The extract covers four coarse US regions, a single historical price level, and no
-  chronic-condition or plan-type fields. Dollar amounts are not current, and the
-  model cannot be transferred to another market without re-estimation.
-- Eleven records with missing age or smoking status were dropped rather than imputed;
-  a sensitivity analysis would be the natural next step.
-- The model under-predicts the most expensive policies, so its error is largest where
-  the financial risk is highest.
-- The model is deliberately simple. A gradient-boosted model compared against this
-  linear baseline under the same cross-validation is the next step; the current
-  estimate is already stabilised by ten folds.
+| Project | Source | Personal data | Terms |
+|---|---|---|---|
+| Medical insurance | IBM Skills Network teaching dataset for DA0101EN | None: anonymised policyholder records, no names or identifiers | Course teaching resource, reproduced for educational use |
+| Flight delays | US Department of Transportation, *Airline On-Time Performance* | None: carrier, flight and airport only | US government public record |
+| Car sales | CISC7204 teaching extract | None: synthetic monthly aggregates | Course teaching resource |
+
+No repository here contains passwords, API keys, restricted datasets or personal data.
 
 ## Licence
 
-Code: MIT. Data: see *Dataset and usage permissions* above.
+The analysis code and text are released under the MIT licence. The datasets remain subject
+to their sources' terms; they are included so that each analysis can be rerun as it was
+reported.

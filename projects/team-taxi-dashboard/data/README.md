@@ -8,6 +8,7 @@ individual files over 100 MB, and shipping them would make the repository unusab
 
 | File | Size | Contents |
 |---|---|---|
+| `hourly_trips_week.csv` | 4.4 KB | **Shipped here.** One row per hour, 12–18 September 2013, count of recorded trips; the input to `analysis/weekly_profile.py` |
 | `0912_view.csv` | 1.4 GB | Per-fix view used by the map page (vehicle, time, position, occupancy) |
 | `record.json` | 23 MB | Trace records for the trajectory replay |
 | `JN_o_number.csv` | 243 KB | Boarding counts per grid cell / hotspot |

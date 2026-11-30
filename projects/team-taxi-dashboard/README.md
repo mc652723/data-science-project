@@ -71,9 +71,10 @@ the grid-then-merge step matters.*
 
 ![Weekday and weekend profile](figures/weekday_weekend_profile.png)
 
-*Average trips per hour, weekday against weekend. The 17:00 trough is deeper on weekdays and
-is a supply-side effect — fewer taxis in service at the shift change — not a fall in
-passengers' willingness to travel.*
+*Average trips per hour, weekday against weekend. The 17:00 dip is sharper on weekdays
+(7,567 trips against 9,512 at the weekend), but **the cause is untested**: the file counts
+recorded trips only and carries no measure of how many taxis were in service, so the
+shift-change explanation remains a hypothesis rather than a finding.*
 
 - Raw DBSCAN on the pickups chained about **93 per cent of all points into a single
   cluster**, which is why the analysis grids first and clusters the grid.
@@ -91,6 +92,34 @@ Street names come from the present-day road network while the travel data are fr
 places rebuilt since then can be mislabelled. The dashboard reads pre-computed CSVs, so it
 demonstrates the pipeline's output rather than running the pipeline live. And this is a
 **team** deliverable: the contribution above is mine, the rest belongs to five teammates.
+
+Two limits matter more than any of those, because they decide what the project can claim.
+First, the map shows **where people got into a taxi, not where they tried and failed** —
+unmet demand is invisible in recorded trips, so a sparse area is not evidence that nobody
+wanted a ride there. Second, the hourly curve counts trips, not vehicles in service, so the
+17:00 dip cannot be attributed to a shift change without driver schedules or a measure of
+fleet availability.
+
+## Peer feedback and the change it produced
+
+A classmate reviewed this page and the summary on the portfolio home page. The feedback had
+three parts:
+
+1. **Research question.** They read the project as asking where pickups clustered in Jinan
+   from 12 to 18 September 2013, and how hourly trip counts differed between weekdays and
+   weekends — which matches the question stated above.
+2. **Clearest finding and limitation.** They found the 100 m grid map the clearest piece,
+   and added a limitation we had under-stated: the data cover recorded trips, so the map
+   cannot show where people tried and failed to get a taxi.
+3. **Suggested change.** Replace the "shift change" label on the hourly chart with
+   **"17:00 dip — cause untested"** and use the same wording in the home-page summary,
+   because testing the shift-change explanation would need driver schedules or another
+   measure of taxis in service.
+
+All three were accepted. The chart is now regenerated from `data/hourly_trips_week.csv` by
+`analysis/weekly_profile.py`, so the figure is reproducible rather than pasted from the
+team deck, and the unmet-demand limitation was added to the paragraph above.
+
 
 ## Code and how to run
 

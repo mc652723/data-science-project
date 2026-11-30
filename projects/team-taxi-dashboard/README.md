@@ -120,6 +120,12 @@ All three were accepted. The chart is now regenerated from `data/hourly_trips_we
 `analysis/weekly_profile.py`, so the figure is reproducible rather than pasted from the
 team deck, and the unmet-demand limitation was added to the paragraph above.
 
+**Commit that addresses it:** [`8760a14`](https://github.com/mc652723/data-science-project/commit/8760a14)
+— *"Taxi project: label the 17:00 dip cause-unstated, add unmet-demand limitation,
+regenerate figure from source CSV"*. The figure under `figures/` and the wording on the
+portfolio page were changed in that commit; this note was added afterwards so the commit
+could be cited by hash.
+
 
 ## Code and how to run
 
